@@ -1,0 +1,118 @@
+`timescale 1ns/1ps
+
+module weather_monitor_tb;
+
+reg [7:0] temperature;
+reg [7:0] humidity;
+reg       rain;
+reg [7:0] wind_speed;
+
+wire high_temp_alert;
+wire high_humidity_alert;
+wire rain_alert;
+wire high_wind_alert;
+wire weather_alert;
+
+// Instantiate the Weather Monitoring Station
+weather_monitor uut (
+    .temperature(temperature),
+    .humidity(humidity),
+    .rain(rain),
+    .wind_speed(wind_speed),
+
+    .high_temp_alert(high_temp_alert),
+    .high_humidity_alert(high_humidity_alert),
+    .rain_alert(rain_alert),
+    .high_wind_alert(high_wind_alert),
+    .weather_alert(weather_alert)
+);
+
+initial begin
+
+    // Create waveform
+    $dumpfile("waveform.vcd");
+    $dumpvars(0, weather_monitor_tb);
+
+    $display("-------------------------------------------------------------");
+    $display(" Temperature Humidity Rain Wind | Temp Hum Rain Wind Overall");
+    $display("-------------------------------------------------------------");
+
+    // Normal weather
+    temperature = 30;
+    humidity = 50;
+    rain = 0;
+    wind_speed = 20;
+    #10;
+
+    $display("     %d         %d       %d    %d  |   %d    %d    %d    %d      %d",
+             temperature, humidity, rain, wind_speed,
+             high_temp_alert, high_humidity_alert,
+             rain_alert, high_wind_alert, weather_alert);
+
+    // High temperature
+    temperature = 45;
+    humidity = 50;
+    rain = 0;
+    wind_speed = 20;
+    #10;
+
+    $display("     %d         %d       %d    %d  |   %d    %d    %d    %d      %d",
+             temperature, humidity, rain, wind_speed,
+             high_temp_alert, high_humidity_alert,
+             rain_alert, high_wind_alert, weather_alert);
+
+    // High humidity
+    temperature = 30;
+    humidity = 90;
+    rain = 0;
+    wind_speed = 20;
+    #10;
+
+    $display("     %d         %d       %d    %d  |   %d    %d    %d    %d      %d",
+             temperature, humidity, rain, wind_speed,
+             high_temp_alert, high_humidity_alert,
+             rain_alert, high_wind_alert, weather_alert);
+
+    // Rain detected
+    temperature = 30;
+    humidity = 70;
+    rain = 1;
+    wind_speed = 20;
+    #10;
+
+    $display("     %d         %d       %d    %d  |   %d    %d    %d    %d      %d",
+             temperature, humidity, rain, wind_speed,
+             high_temp_alert, high_humidity_alert,
+             rain_alert, high_wind_alert, weather_alert);
+
+    // High wind
+    temperature = 30;
+    humidity = 50;
+    rain = 0;
+    wind_speed = 80;
+    #10;
+
+    $display("     %d         %d       %d    %d  |   %d    %d    %d    %d      %d",
+             temperature, humidity, rain, wind_speed,
+             high_temp_alert, high_humidity_alert,
+             rain_alert, high_wind_alert, weather_alert);
+
+    // Extreme weather
+    temperature = 45;
+    humidity = 90;
+    rain = 1;
+    wind_speed = 80;
+    #10;
+
+    $display("     %d         %d       %d    %d  |   %d    %d    %d    %d      %d",
+             temperature, humidity, rain, wind_speed,
+             high_temp_alert, high_humidity_alert,
+             rain_alert, high_wind_alert, weather_alert);
+
+    $display("-------------------------------------------------------------");
+
+    $finish;
+
+end
+
+endmodule
